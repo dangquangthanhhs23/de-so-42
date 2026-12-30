@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Số 42 - Thi Trực Tuyến (120 phút)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --success: #059669;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrapper { max-width: 980px; margin: 24px auto; padding: 0 16px 60px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; color: var(--primary-dark); text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .notice {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #047857; }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .timer {
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+    h2.section-title {
+      font-size: 19px;
+      color: var(--primary-dark);
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 6px;
+      margin: 24px 0 14px;
+    }
+    h3.part-title { font-size: 16px; margin: 18px 0 10px; color: #1e293b; }
+    .audio-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .audio-box audio { width: 100%; margin-top: 6px; }
+    .q-item {
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .q-head { font-weight: 600; margin-bottom: 8px; }
+    .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 400;
+      margin: 0;
+    }
+    .passage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+    .passage p { margin: 0 0 10px; }
+    .passage p:last-child { margin-bottom: 0; }
+    .correct-ring { border-color: var(--success) !important; background: #ecfdf5 !important; color: #065f46; }
+    .wrong-ring { border-color: var(--danger) !important; background: #fef2f2 !important; color: #991b1b; }
+    .feedback { font-size: 13px; margin-top: 6px; color: var(--muted); }
+    .result-banner {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid var(--success);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .score-big { font-size: 34px; font-weight: 800; color: var(--success); }
+    .hidden { display: none; }
+    .collocate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    table.match-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.match-tbl th, table.match-tbl td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+    @media (max-width: 640px) { .collocate-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="card" id="start-card">
+    <h1>ĐỀ THI SỐ 42 — TIẾNG ANH</h1>
+    <p class="subtitle">Thời gian: <strong>120 phút</strong> • Tự động chấm trắc nghiệm &amp; tự luận ngắn • Gửi điểm về Google Sheets</p>
+    <div class="notice">
+      Thí sinh không sử dụng bất cứ tài liệu nào, kể cả từ điển. Làm bài trực tiếp trên trình duyệt; khi hết giờ hệ thống tự động nộp bài.
+    </div>
+    <div class="grid-2">
+      <div>
+        <label for="stu-name">Họ và tên (*)</label>
+        <input type="text" id="stu-name" placeholder="Ví dụ: Nguyễn Văn A" required />
+      </div>
+      <div>
+        <label for="stu-class">Lớp / SBD (*)</label>
+        <input type="text" id="stu-class" placeholder="Ví dụ: 9A - 01" required />
+      </div>
+    </div>
+    <div style="margin-top:16px; text-align:center;">
+      <button class="btn" id="btn-start">BẮT ĐẦU LÀM BÀI (120 PHÚT)</button>
+    </div>
+    <p id="lock-msg" class="feedback" style="text-align:center; color:var(--danger); font-weight:600;"></p>
+  </div>
+
+  <div id="exam-area" class="hidden">
+    <div class="sticky-bar">
+      <div id="stu-summary">Thí sinh: —</div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="timer" id="timer">120:00</div>
+        <button class="btn btn-success" id="btn-submit-top">Nộp bài</button>
+      </div>
+    </div>
+
+    <div class="result-banner" id="result-banner">
+      <div>KẾT QUẢ BÀI THI (PHẦN TỰ CHẤM)</div>
+      <div class="score-big" id="score-text">0 / 10 điểm</div>
+      <div id="sync-status" class="feedback"></div>
+    </div>
+
+    <form id="exam-form" class="card">
+      <!-- LISTENING -->
+      <h2 class="section-title">LISTENING</h2>
+      <p class="feedback" style="margin-top:-8px; margin-bottom:12px;">Bài nghe gồm 3 phần, mỗi phần được nghe hai lần, mở đầu và kết thúc mỗi phần có tín hiệu.</p>
+
+      <div class="audio-box">
+        <strong>Part 1 (Questions 1–8): Listen to an interview with the author of a new book on leisure time and activities (True / False).</strong>
+        <audio id="audio-part1" controls preload="metadata"></audio>
+      </div>
+      <div id="listen-p1"></div>
+
+      <div class="audio-box">
+        <strong>Part 2 (Questions 9–18): Radio programme about oceanography (NO MORE THAN TWO WORDS).</strong>
+        <audio id="audio-part2" controls preload="metadata"></audio>
+      </div>
+      <div id="listen-p2"></div>
+
+      <div class="audio-box">
+        <strong>Part 3 (Questions 19–25): Interview with Dana Singleton and Joe Fahey about transport (A, B, C or D).</strong>
+        <audio id="audio-part3" controls preload="metadata"></audio>
+      </div>
+      <div id="listen-p3"></div>
+
+      <!-- GRAMMAR & LEXICAL -->
+      <h2 class="section-title">GRAMMAR AND LEXICAL ITEMS</h2>
+      <h3 class="part-title">Part 1: Choose the correct word or phrase (Questions 1–15)</h3>
+      <div id="grammar-p1"></div>
+
+      <h3 class="part-title">Part 2: Use the word given in bold to form a word that fits in the text (16–20)</h3>
+      <div class="passage">
+        <p><strong>Papillon: a 'must' read</strong></p>
+        <p>Everyone likes a good 'jail-break' story. One of my favourites is the narrative contained in the best-selling <strong>(16. biography)</strong> ___________ <em>Papillon</em> by a Frenchman named Henri Charrière about his incredible escape from the notorious penal colony known as Devil’s Island. In this remarkable book, Charrière weaves his tale of <strong>(17. seem)</strong> ___________ endless determination and resilience in the face of great conflict and confrontation.</p>
+        <p>The book spans more than a decade, with the opening chapters focusing on Charrière’s early career in 1930s France as a <strong>(18. resource)</strong> ___________ safecracker. The book takes a turn when Charrière is arrested for the murder of another criminal – an offence which carries with it a sentence of life imprisonment.</p>
+        <p>Charrière is found guilty and, as punishment is sent to French Guiana to serve his sentence. Along the way he meets another convict called Louis Dega who makes an <strong>(19. law)</strong> ___________ living as an embezzler and forger. Dega hires Charrière as a bodyguard, but as the tale unfolds, their relationship as employer and employee <strong>(20. material)</strong> ___________ into one of deepest friendship and loyalty. <em>Papillon</em> is a bit of a tome at over 500 pages, but the time you invest in reading it will, I assure you, be well worth it.</p>
+      </div>
+      <div id="grammar-p2"></div>
+
+      <h3 class="part-title">Part 3: Match column A with column B and use the full phrases in the correct form (21–25)</h3>
+      <div class="collocate-grid">
+        <table class="match-tbl">
+          <tr><th>Column A</th><th>Column B</th></tr>
+          <tr><td>draw</td><td>a rat</td></tr>
+          <tr><td>miss</td><td>the ceiling</td></tr>
+          <tr><td>smell</td><td>the line</td></tr>
+          <tr><td>hit</td><td>the plunge</td></tr>
+          <tr><td>take</td><td>the boat</td></tr>
+        </table>
+        <div class="notice" style="margin:0;">
+          21. I didn’t suspect anything at first, but when I noticed her going through the office drawers, I began to __________.<br>
+          22. They’re finally __________ and getting married.<br>
+          23. I swear quite a lot but I __________ at saying certain words.<br>
+          24. Dad will __________ when he finds out I’ve left school.<br>
+          25. You should have sent your application earlier now you've __________.
+        </div>
+      </div>
+      <div id="grammar-p3"></div>
+
+      <!-- READING -->
+      <h2 class="section-title">READING</h2>
+      <h3 class="part-title">Part 1: Read the following passage and decide which answer A, B, C or D best fits each gap (1–10)</h3>
+      <div class="passage">
+        <p><strong>SELF-HEALING CONCRETE</strong></p>
+        <p>Approximately 10 billion tons of concrete are produced around the world annually. Unfortunately, however widely used this building material may be, the <strong>(1)</strong> ___________ is that cracks will form in the structure at some time in the future. <strong>(2)</strong> ___________, the USA spends billions of dollars a year on repairing this kind of damage to bridges. Self-repairing concrete may well be the <strong>(3)</strong> ___________ to both saving money and significantly <strong>(4)</strong> ___________ the lifespan of buildings.</p>
+        <p>One company has developed a kind of self-healing concrete by inserting bacteria spores into the concrete mix. What happens is that whenever a crack forms, moisture enters, which activates the spores causing the bacteria to multiply <strong>(5)</strong> ___________. During this process, a <strong>(6)</strong> ___________ of two chemicals in the concrete - calcium and nitrate - is <strong>(7)</strong> ___________ by the microorganisms into limestone, and it is this material which repairs the cracks in <strong>(8)</strong> ___________. Self-healing concrete was developed with a <strong>(9)</strong> ___________ to reducing the amount of costly maintenance usually required to stop a building eventually falling into <strong>(10)</strong> ___________. Its use could also save older structures from being knocked down.</p>
+      </div>
+      <div id="reading-p1"></div>
+
+      <h3 class="part-title">Part 2: Fill in the gap with ONE suitable word (11–20)</h3>
+      <div class="passage">
+        <p><strong>Forest Kindergarten: a Different Option</strong></p>
+        <p>As the new school year begins, many parents will be looking for <strong>(11)</strong> ___________ different for their pre-school children. A popular choice for many will be the forest kindergarten. It’s a kind of pre-school which, although it has been in existence <strong>(12)</strong> ___________ some years now, <strong>(13)</strong> ___________ slowly becoming a more and more popular choice. Forest kindergarten caters for children <strong>(14)</strong> ___________ the ages of three and six and involves them learning in a natural environment primarily outdoors.</p>
+        <p>This educational experience has <strong>(15)</strong> ___________ to be extremely effective. Activities include role play, climbing trees and exploring the forest. On a regular <strong>(16)</strong> ___________, the children take things found outside to make pictures, to learn counting skills and to play memory games. By the time children are ready to go to primary school, they will <strong>(17)</strong> ___________ learnt many different skills through their experiences outdoors.</p>
+        <p>What about the teachers? They assume the role of supervisors or assistants, <strong>(18)</strong> ___________ leaders, and they care for, educate and stimulate the children. It is expected that, in the future, more and more parents will <strong>(19)</strong> ___________ sending their children to forest kindergartens. Children who are <strong>(20)</strong> ___________ to start pre-school will definitely benefit from this unique learning environment.</p>
+      </div>
+      <div id="reading-p2"></div>
+
+      <h3 class="part-title">Part 3: The House of the Future, Then and Now (21–30)</h3>
+      <div class="passage">
+        <p><strong>Section A:</strong> The term “home of tomorrow” first came into usage in the 1920s to describe the “ideal house for future living” (Corn and Horrigan, 1984, p.62). It quickly emerged as a cultural symbol for the American obsession with the single-family dwelling. In the 1930s and 1940s, advertisers and promoters picked up the concept, and a number of full-scale homes of tomorrow travelled through fairs and department stores. It was in this same era that American consumer culture was consolidated. In the 1920s, there were three competing conceptions of the home of the future. The first, indebted to modernist architecture, depicted the home of tomorrow as a futuristic architectural structure. The second conception was that of the mass-produced, prefabricated house, a dwelling potentially available to every North American. These first two failed to capture the imagination and the dollars of industrialists or of the public, but the third image of the home of the future did. From World War II until the present, the evolving story of the home of the future is a story of “the house as a wonderland of gadgets” (Horrigan, 1986, p.154).</p>
+        <p><strong>Section B:</strong> In the 1950s, the home of the future was represented in and by one room: the kitchen. Appliance manufacturers, advertisers and women’s magazines teamed up to surround women with images of the technology of tomorrow that would “automate” their lives, and automation became a synonym for reduced domestic labor. In 1958, one author predicted “Combustion freezers and electric ovens may someday reduce the job of preparing meals to a push-button operation (Ross, 1958, pp.197-8). ‘Before long there will also be self-propelled carpet and floor sweepers, automatic ironers that can fold and stack clothing, laundro-matic units that will wash and dry clothes even as these hang in the closet, dishwashers capable of washing and drying dinnerware and storing it in the cupboard, and many additional push-button marvels’ (Ross, 1958, p.200). The postwar faith in and fascination with science is very apparent in future predictions made in the 1950s. The magazine Popular Mechanics did a special feature in February in 1950 entitled, ‘Miracles You’ll See in the Next Fifty Years’ ‘Housewives in 50 years may wash dirty dishes - right down the drain! Cheap plastic would melt in hot water’. They also predicted that the housewife of the future would clean her house by simply turning the hose on everything. Furnishings, rugs, draperies and unscratchable floors would all be made of synthetic fabric or waterproof plastic. After the water had run down a drain in the middle of the floor (later concealed by a rug of synthetic fibre) you would turn on a blast of hot air and dry everything. The overriding message of the 1950s vision of the house of the future is that one can access the wonders of the future through the purchase of domestic technology today.</p>
+        <p><strong>Section C:</strong> The broader social context continued to be reflected in the 1970s home of the future, but now the trend was to look backwards for the future, back to a proud pioneer heritage. In stark contrast to the 1950s ‘old fashioned’ is no longer used in a pejorative way; it is seen as a cherished value. Over the 1970s, North American experienced certain erosion of trust in science and technology and there was less utopian speculation about the technologically produced future. The previous unproblematic link between technology, the future and progress was being questioned (Corn, 1986). From the space-age metals of the 1960s where every object had an electrical cord, we find a return to the traditional. Ideal homes featured wood inside and out, and an increased emphasis on windows. Domestic technologies were not featured as prominently, and the modernist or ultra-modernist designs of a few years earlier were all but gone. We also see the influence of the Green movement, such as in the deployment of technology for solar-heated homes. The energy crisis was making itself felt, reflecting fears about a future not quite as rosy as that predicted by Popular Mechanics in 1950.</p>
+      </div>
+      <div id="reading-p3"></div>
+
+      <h3 class="part-title">Part 4: Read the passage and choose the best answer A, B, C or D (31–40)</h3>
+      <div class="passage">
+        <p>The craft of perfumery has an ancient and global heritage. The art flourished in Ancient Rome, where the emperors were said to bathe in scent. After the fall of Rome, much of the knowledge was lost, but survived in Islamic civilizations in the Middle Ages. Arab and Persian pharmacists developed essential oils from the aromatic plants of the Indian peninsula. They developed the processes of distillation and suspension in alcohol, which allowed for smaller amounts of raw materials to be used than in the ancient process, by which flower petals were soaked in warm oil. This knowledge was carried back to European monasteries during the Crusades.</p>
+        <p>At first, the use of fragrances was primarily associated with healing. Aromatic alcoholic waters were ingested as well as used externally. Fragrances were used to purify the air, both for spiritual and health purposes. During the Black Death, the bubonic plague was thought to have resulted from a bad odour which could be averted by inhaling pleasant fragrances such as cinnamon. The Black Death led to an aversion to using water for washing, and so perfume was commonly used as a cleaning agent.</p>
+        <p>Later on, the craft of perfume re-entered Europe, and was centred in Venice, chiefly because it was an important trade route and a centre for glass-making. Having such materials at hand was essential for the distillation process. In the late seventeenth century, trade soared in France, when Louis XIV brought in policies of protectionism and patronage which stimulated the purchase of luxury goods. Here, perfumery was the preserve of glove makers. The link arose since the tanning of leather required putrid substances. Consequently, the gloves were scented before they were sold and worn. A glove and perfume makers’ guild had existed here since 1190. Entering it required 7 years of formal training under a master perfumer.</p>
+        <p>The trade in perfume flourished during the reign of Louis XV, as the master glove and-perfume makers, particularly those trading in Paris, received patronage from the royal court. During the eighteenth century, more modern, capitalist perfume industry began to emerge, particularly in Britain. In France, the revolution initially disrupted the perfume trade due to its association with aristocracy, however, it regained momentum later as a wider range of markets were sought both in the domestic and overseas markets. The guild system was abolished in 1791, allowing new high-end perfumery shops to open in Paris. Perfume became less associated with health in 1810 with a Napoleonic ordinance which required perfumers to declare the ingredients of all products for internal consumption. With French ports blockaded by the British during the Napoleonic wars, the London perfumers were able to dominate the markets for some time.</p>
+        <p>One of the significant changes in the nineteenth century was the idea of branding. One of the pioneers in this field was Rimmel who was nationalized as a British citizen in 1857. Luxury fragrances were strongly associated with London and Paris. Perfumers elsewhere tended to supply cheaper products and knock-offs of the London and Paris brands. The United States perfume industry, which developed around the docks in New York where French oils were being imported, began in this way.</p>
+      </div>
+      <div id="reading-p4"></div>
+
+      <!-- WRITING -->
+      <h2 class="section-title">WRITING</h2>
+      <h3 class="part-title">Part 1: Rewrite each of the following sentences using the suggested words (1–5)</h3>
+      <div id="writing-p1"></div>
+
+      <h3 class="part-title">Part 2: Key Word Transformation — use between THREE and SIX words (1–5)</h3>
+      <div id="writing-p2"></div>
+
+      <h3 class="part-title">Part 3: Write an essay of 200 words on the following topic</h3>
+      <div class="passage">
+        The A.I chatbox has transformed the way students get access to information, but it has also created numerous problems. What are the most serious issues associated with the A.I chatbox and what solutions can you suggest? Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+      </div>
+      <textarea id="essay-text" rows="8" placeholder="Write your essay here..."></textarea>
+      <div class="feedback" id="word-count">Word count: 0</div>
+
+      <div style="margin-top:24px; text-align:center;">
+        <button type="button" class="btn btn-success" id="btn-submit-bottom" style="padding:14px 32px; font-size:16px;">
+          NỘP BÀI &amp; XEM ĐIỂM
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // =====================================================================
+  // CẤU HÌNH CỦA GIÁO VIÊN (SỬA URL GOOGLE SHEETS & LINK AUDIO TẠI ĐÂY)
+  // =====================================================================
+  const EXAM_ID = "DE_42_120P";
+  const DURATION_SECONDS = 120 * 60; // 120 phút
+  const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwAuxZFgC75P5FzyFKFiwuFiltAFJ_q89lMP-MNjZOLDtb5rNFhTuR4DLgoDGy4Z4S_/exec"; // Dán URL Web App Google Apps Script vào đây
+
+  // Đặt 3 file audio cùng thư mục trên GitHub Pages hoặc dán link trực tiếp
+  const AUDIO_SOURCES = {
+    part1: "Part 1.mp3",
+    part2: "Part 2.mp3",
+    part3: "Part 3.mp3"
+  };
+
+  // =====================================================================
+  // ĐÁP ÁN ĐẦY ĐỦ: TRẮC NGHIỆM + TỰ LUẬN (TỰ ĐỘNG CHẤM)
+  // =====================================================================
+  const ANSWER_KEY = {
+    lp1: { 1:"T", 2:"T", 3:"T", 4:"F", 5:"F", 6:"F", 7:"T", 8:"T" },
+    lp2: {
+      9: ["coastal"],
+      10: ["oil"],
+      11: ["protein"],
+      12: ["overfishing", "over-fishing"],
+      13: ["food chain"],
+      14: ["currents"],
+      15: ["untapped"],
+      16: ["plastic"],
+      17: ["coral reefs"],
+      18: ["chemical runoff", "chemical run-off"]
+    },
+    lp3: { 19:"B", 20:"B", 21:"B", 22:"B", 23:"D", 24:"C", 25:"C" },
+    gp1: { 1:"B", 2:"A", 3:"C", 4:"C", 5:"A", 6:"A", 7:"D", 8:"B", 9:"D", 10:"A", 11:"A", 12:"C", 13:"C", 14:"B", 15:"D" },
+    gp2: {
+      16: ["autobiography"],
+      17: ["seemingly"],
+      18: ["resourceful"],
+      19: ["unlawful"],
+      20: ["materialises", "materializes", "materialised", "materialized"]
+    },
+    gp3: {
+      21: ["smell a rat"],
+      22: ["taking the plunge"],
+      23: ["draw the line"],
+      24: ["hit the ceiling"],
+      25: ["missed the boat"]
+    },
+    rp1: { 1:"D", 2:"A", 3:"C", 4:"A", 5:"D", 6:"A", 7:"B", 8:"C", 9:"D", 10:"A" },
+    rp2: {
+      11: ["something"],
+      12: ["for"],
+      13: ["is"],
+      14: ["between"],
+      15: ["proved", "proven"],
+      16: ["basis"],
+      17: ["have"],
+      18: ["not"],
+      19: ["be"],
+      20: ["about", "ready"]
+    },
+    rp3: {
+      21:"i", 22:"ii", 23:"iv",
+      24:"D", 25:"A", 26:"C", 27:"D", 28:"B", 29:"C", 30:"A"
+    },
+    rp4: { 31:"B", 32:"A", 33:"D", 34:"A", 35:"B", 36:"D", 37:"A", 38:"D", 39:"C", 40:"C" },
+    wp1: {
+      1: ["as much as the luxury model", "the price of the luxury model"],
+      2: ["the success of the advertising campaign that the product sold out within a week"],
+      3: ["own admission, she is rather selfish", "own admission she is rather selfish"],
+      4: ["only two of which have air conditioning"],
+      5: ["or tail of this document", "nor tail of this document"]
+    },
+    wp2: {
+      1: ["hadn't been for emma's", "had not been for emma's"],
+      2: ["didn't make an appearance", "did not make an appearance", "failed to make an appearance"],
+      3: ["was made redundant"],
+      4: ["has ruled out", "ruled out"],
+      5: ["look on the bright side"]
+    }
+  };
+  // Sửa lại heading Section A: iii. Mixed success for visions of the future
+  ANSWER_KEY.rp3[21] = "iii";
+
+  const LISTEN_P1_ITEMS = [
+    "The author thought no one should be bored in our entertaining world.",
+    "Her children's enthusiasm for school holidays was short-lived.",
+    "Her friend used to enjoy expensive leisure activities.",
+    "Her uncle enjoyed the freedom of retirement.",
+    "The main reason people get bored is that they cannot afford entertainment.",
+    "Both sections of the book contain similar types of information.",
+    "The author thinks there is a link between your upbringing and ability to keep entertained.",
+    "The book is more successful than the author had anticipated."
+  ];
+
+  const LISTEN_P2_ITEMS = [
+    [9, "The sea is becoming more polluted as a result of the fact that more and more people are living in ___________ areas."],
+    [10, "More than 30% of the world’s ___________ is extracted from under the oceans."],
+    [11, "One reason for the oceans’ importance is that they provide us with food that is rich in ___________."],
+    [12, "Cod and other types of sea life are becoming scarce because of ___________."],
+    [13, "Plankton is important because of the role it plays in the oceans’ ___________."],
+    [14, "It is the spinning of the Earth that produces the main ocean ___________."],
+    [15, "Much of the energy generated by waves currently remains ___________."],
+    [16, "Each year, the total amount of fish we take out of the ocean does not weigh as much as the amount of ___________ we put into it."],
+    [17, "The fact that the world’s oceans are getting warmer is a direct threat to ___________."],
+    [18, "___________ and other pollutants are also doing considerable damage to marine wildlife."]
+  ];
+
+  const LISTEN_P3_ITEMS = [
+    [19, "What does Dana say about her reason for joining the Accident Prevention Board?", ["A. She did it after being involved in an accident herself.", "B. She felt strongly about what they were doing.", "C. She was close to someone who had been an accident victim.", "D. She felt pressure from people she worked with."]],
+    [20, "The interviewer mistakenly believes that the number of serious road accidents ___________.", ["A. has recently overtaken the number of accidents on public transport", "B. is presently at an all-time high", "C. is a direct result of more aggressive drivers on the roads", "D. has risen in proportion to the number of cars on the roads"]],
+    [21, "According to the statistics Dana quotes, there were more serious accidents per year ___________.", ["A. before 1926", "B. between 1926 and 1970", "C. between 1970 and 1990", "D. after 1990"]],
+    [22, "According to Joe, what partly makes public transport an appealing and viable choice?", ["A. The reduced quality of life.", "B. The insignificant effect on the environment.", "C. The increase in carbon footprint.", "D. The recorded high number of accidents."]],
+    [23, "Which of the following facts about public transport does Joe not state?", ["A. Public transport has a relatively poor safety record.", "B. People sometimes feel intimidated when using public transport.", "C. The high cost of public transport puts a number of people off.", "D. Most complaints are about unreliable services."]],
+    [24, "According to Joe, public transport would improve if the government ___________.", ["A. improved the road network", "B. made it free to travel by bus", "C. re-allocated public spending", "D. banned certain cars from roads"]],
+    [25, "What best sums up Dana’s and Joe’s opinions on driverless cars?", ["A. Joe feels more strongly that they could help the situation.", "B. Dana disagrees with Joe that they are the transport of the future.", "C. They share the same views on introducing them gradually.", "D. They agree that the poor infrastructure will cancel out any benefit."]]
+  ];
+
+  const GRAMMAR_P1_ITEMS = [
+    [1, "The salary of a bus driver is much higher ___________.", ["A. to compare with a teacher", "B. than that of a teacher", "C. than a teacher", "D. than the teacher is"]],
+    [2, "Although the workshop I attended was interesting, I would ___________ up for something more creative.", ["A. sooner have signed", "B. rather be signing", "C. prefer it to sign", "D. like having signed"]],
+    [3, "John: “Do you mind if I use your dictionary?” Mary: “___________”.", ["A. I’m afraid not", "B. Without doubt", "C. No, feel free", "D. Straight ahead"]],
+    [4, "Amanda has never been good at maths, but she manages to ___________ modern languages very quickly.", ["A. take up", "B. keep up", "C. pick up", "D. draw up"]],
+    [5, "___________, he remained optimistic.", ["A. Badly as he was wounded", "B. Badly wounded as he was", "C. Though badly wounded he was", "D. As he was badly wounded"]],
+    [6, "If, before becoming a writer, I ___________ five years in the Andes, I would consider his narrative improbable.", ["A. hadn’t spent", "B. wouldn’t spend", "C. didn’t spend", "D. couldn’t spend"]],
+    [7, "My mother was ___________ ill last summer but, fortunately, is now making a slow but steady recovery.", ["A. deeply", "B. fatally", "C. definitely", "D. critically"]],
+    [8, "Mike ___________ the news at school, but you should call and tell him – just in case.", ["A. should have heard", "B. could have heard", "C. shouldn’t have heard", "D. musn’t have heard"]],
+    [9, "During exploration, problems that we can’t solve on our own can arise, ___________?", ["A. do they", "B. don’t they", "C. can they", "D. can’t they"]],
+    [10, "My parents ___________ until the small hours when I got home late last night.", ["A. gave me the third degree", "B. caught me off guard", "C. held sway over me", "D. cut me some slack"]],
+    [11, "___________ rainforests are being cut down at an alarming rate, it is crucial we take steps to protect what remains.", ["A. Given that", "B. Akin to", "C. Prior to", "D. As for"]],
+    [12, "The solicitor advised his client to ___________ not guilty to all charges.", ["A. condone", "B. blame", "C. plead", "D. convict"]],
+    [13, "Sports photographers today can ___________ in a single dramatic moment the real emotions of the participants.", ["A. seize", "B. grasp", "C. capture", "D. secure"]],
+    [14, "The trouble with socializing with colleagues is that they usually end up talking ___________.", ["A. sense", "B. shop", "C. back", "D. safe"]],
+    [15, "There was only ___________ evidence; nobody actually saw the man take anything.", ["A. extenuating", "B. diminished", "C. suspended", "D. circumstantial"]]
+  ];
+
+  const READING_P1_OPTS = {
+    1: ["A. prospect","B. conclusion","C. vision","D. likelihood"],
+    2: ["A. Indeed","B. However","C. In contrast","D. Notwithstanding"],
+    3: ["A. door","B. opening","C. key","D. possibility"],
+    4: ["A. extending","B. swelling","C. broadening","D. expanding"],
+    5: ["A. highly","B. heavily","C. densely","D. rapidly"],
+    6: ["A. combination","B. harmony","C. feature","D. number"],
+    7: ["A. restored","B. converted","C. implemented","D. renovated"],
+    8: ["A. mention","B. legion","C. question","D. tension"],
+    9: ["A. glance","B. look","C. chance","D. view"],
+    10: ["A. disrepair","B. slums","C. sprawl","D. demolition"]
+  };
+
+  const READING_P4_ITEMS = [
+    [31, "The purpose of the text is to ___________.", ["A. compare the perfumes from different countries", "B. describe the history of perfume making", "C. describe the problems faced by perfumers", "D. explain the different uses of perfume over time"]],
+    [32, "Which of the following is NOT true about perfume making in Islamic countries?", ["A. They created perfume by soaking flower petals in oil.", "B. They dominated perfume making after the fall of the Roman Empire.", "C. They took raw materials for their perfumes from India.", "D. They created a technique which required fewer plant materials."]],
+    [33, "Why does the writer include the sentence about the Black Death in paragraph 2?", ["A. To explain why washing was not popular during the Black Death.", "B. To show how improper use of perfume caused widespread disease.", "C. To illustrate how perfumes used to be ingested to treat disease.", "D. To give an example of how fragrances were used for health purposes."]],
+    [34, "What does 'putrid' mean in paragraph 3?", ["A. bad-smelling", "B. softening", "C. fragrant", "D. numerous"]],
+    [35, "Why did the perfume industry develop in Paris?", ["A. Because it was an important trade route.", "B. Because of the rise in the glove-making industry.", "C. Because of the introduction of new trade laws.", "D. Because of a new fashion in scented gloves."]],
+    [36, "Which of the following people most influenced the decline of perfumes as medicine?", ["A. Louis XIV", "B. Louis XV", "C. Rimmel", "D. Napoleon"]],
+    [37, "How did the French Revolution affect the Parisian perfume industry?", ["A. The industry declined then rose again.", "B. The industry collapsed and took a long time to recover.", "C. The industry was greatly boosted.", "D. The industry lost most of its overseas customers."]],
+    [38, "London came to lead the perfume industry because ___________.", ["A. the French Revolution meant that there were fewer customers in France.", "B. Napoleon’s new laws affected the profitability of perfume-making.", "C. the production of perfume ceased during the Napoleonic wars.", "D. the French were unable to export perfumes for a period of time."]],
+    [39, "What is implied about the New York perfume industry?", ["A. It was the fastest-growing perfume industry in the world at that time.", "B. It was primarily developed by immigrants arriving from France.", "C. It copied luxury fragrances and sold them cheaply.", "D. There was a wider range of fragrances available here than elsewhere."]],
+    [40, "Which city produced materials and equipment necessary for perfume production?", ["A. Paris", "B. London", "C. Venice", "D. New York"]]
+  ];
+
+  const WRITING_P1_PROMPTS = [
+    "The price of the luxury model is twice that of the basic model. → The basic model costs half ___________.",
+    "The advertising campaign was so successful that the product sold out within a week. → Such was ___________.",
+    "She herself admitted to being rather selfish. → On her ___________.",
+    "Only two out of the five rooms we have booked have air conditioning. → We have booked five rooms, ___________.",
+    "I don’t understand one word of this document. → I can’t make head ___________."
+  ];
+
+  const WRITING_P2_PROMPTS = [
+    "Without the help Emma gave me, I don’t think I’d have completed this project. (BEEN) → If it ___________ help, I don’t think I’d have completed this project.",
+    "Tom was invited to the wedding, but he didn’t turn up. (APPEARANCE) → Although Tom was invited to the wedding, he ___________.",
+    "Steven lost his job when the factory closed. (REDUNDANT) → Steven ___________ when the factory closed.",
+    "Luke made it clear that there is no chance he will ever go to university. (RULED) → Luke ___________ ever going to university.",
+    "When things get tough, try to be optimistic and don’t give up. (SIDE) → When things get tough, try to ___________ and don’t give up."
+  ];
+
+  function renderMCQGroup(containerId, items, prefix, optsList) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map((item, idx) => {
+      const qNum = Array.isArray(item) ? item[0] : idx + 1;
+      const label = Array.isArray(item) ? item[1] : item;
+      const opts = Array.isArray(item) ? item[2] : optsList;
+      return `
+        <div class="q-item" id="box-${prefix}-${qNum}">
+          <div class="q-head">${qNum}. ${label}</div>
+          <div class="options">
+            ${opts.map(o => {
+              const val = o.trim().split(".")[0].trim();
+              return `<label class="opt-label"><input type="radio" name="${prefix}-${qNum}" value="${val}" /> ${o}</label>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function renderTextInputs(containerId, pairs, prefix, placeholder = "Nhập đáp án") {
+    const el = document.getElementById(containerId);
+    el.innerHTML = pairs.map(([num, desc]) => `
+      <div class="q-item" id="box-${prefix}-${num}">
+        <label for="${prefix}-${num}">${num}. ${desc}</label>
+        <input type="text" id="${prefix}-${num}" placeholder="${placeholder}" />
+      </div>`).join("");
+  }
+
+  document.getElementById("audio-part1").src = AUDIO_SOURCES.part1;
+  document.getElementById("audio-part2").src = AUDIO_SOURCES.part2;
+  document.getElementById("audio-part3").src = AUDIO_SOURCES.part3;
+
+  renderMCQGroup("listen-p1", LISTEN_P1_ITEMS, "lp1", ["T", "F"]);
+  renderTextInputs("listen-p2", LISTEN_P2_ITEMS, "lp2", "Tối đa 2 từ");
+  renderMCQGroup("listen-p3", LISTEN_P3_ITEMS, "lp3");
+  renderMCQGroup("grammar-p1", GRAMMAR_P1_ITEMS, "gp1");
+  renderTextInputs("grammar-p2", [[16,"biography"],[17,"seem"],[18,"resource"],[19,"law"],[20,"material"]], "gp2", "Word form");
+  renderTextInputs("grammar-p3", [[21,"Câu 21"],[22,"Câu 22"],[23,"Câu 23"],[24,"Câu 24"],[25,"Câu 25"]], "gp3", "Cụm từ đúng dạng");
+
+  renderMCQGroup("reading-p1", Object.entries(READING_P1_OPTS).map(([k,v]) => [Number(k), `Gap (${k})`, v]), "rp1");
+  renderTextInputs("reading-p2", Array.from({length:10}, (_,i)=>[i+11,`Gap (${i+11})`]), "rp2", "1 từ");
+  renderMCQGroup("reading-p3", [
+    [21,"Section A heading",["i. The multipurpose home of tomorrow","ii. Housework declines in the house of the future","iii. Mixed success for visions of the future","iv. The future lies in the past","v. A change of structure in the home of tomorrow"]],
+    [22,"Section B heading",["i. The multipurpose home of tomorrow","ii. Housework declines in the house of the future","iii. Mixed success for visions of the future","iv. The future lies in the past","v. A change of structure in the home of tomorrow"]],
+    [23,"Section C heading",["i. The multipurpose home of tomorrow","ii. Housework declines in the house of the future","iii. Mixed success for visions of the future","iv. The future lies in the past","v. A change of structure in the home of tomorrow"]],
+    [24,"There was a loss of faith in automation",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]],
+    [25,"Advertisers believed that houses would be made in a factory",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]],
+    [26,"One writer envisaged furniture being made from fully washable materials",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]],
+    [27,"There was an increased awareness of the environment",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]],
+    [28,"There was a link between our interest in the future and increased consumerism",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]],
+    [29,"One magazine predicted that disposable plates would be used",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]],
+    [30,"A new expression for 'the perfect home' was introduced",["A. 1920s","B. 1930s and 1940s","C. 1950s","D. 1970s"]]
+  ], "rp3");
+  renderMCQGroup("reading-p4", READING_P4_ITEMS, "rp4");
+
+  renderTextInputs("writing-p1", WRITING_P1_PROMPTS.map((p,i)=>[i+1,p]), "wp1", "Viết lại câu");
+  renderTextInputs("writing-p2", WRITING_P2_PROMPTS.map((p,i)=>[i+1,p]), "wp2", "3–6 từ");
+
+  const essayEl = document.getElementById("essay-text");
+  essayEl.addEventListener("input", () => {
+    const words = essayEl.value.trim().split(/\s+/).filter(Boolean);
+    document.getElementById("word-count").textContent = "Word count: " + words.length;
+  });
+
+  const lockKey = `submitted_${EXAM_ID}`;
+  if (localStorage.getItem(lockKey)) {
+    document.getElementById("lock-msg").textContent = "Lưu ý: Thiết bị này đã từng nộp bài cho Đề 42.";
+  }
+
+  let remaining = DURATION_SECONDS;
+  let timerId = null;
+  let submitted = false;
+  let studentInfo = { name: "", className: "" };
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  document.getElementById("btn-start").addEventListener("click", () => {
+    const name = document.getElementById("stu-name").value.trim();
+    const className = document.getElementById("stu-class").value.trim();
+    if (!name || !className) {
+      alert("Vui lòng nhập đầy đủ Họ tên và Lớp/SBD.");
+      return;
+    }
+    studentInfo = { name, className };
+    document.getElementById("stu-summary").textContent = `Thí sinh: ${name} (${className})`;
+    document.getElementById("start-card").classList.add("hidden");
+    document.getElementById("exam-area").classList.remove("hidden");
+
+    timerId = setInterval(() => {
+      remaining--;
+      document.getElementById("timer").textContent = formatTime(Math.max(0, remaining));
+      if (remaining <= 0) {
+        clearInterval(timerId);
+        submitExam(true);
+      }
+    }, 1000);
+  });
+
+  function normalizeText(str) {
+    return (str || "")
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/[.!?]+$/g, "");
+  }
+
+  function collectAnswers() {
+    const data = {};
+    document.querySelectorAll("#exam-form input[type='radio']:checked").forEach(r => {
+      data[r.name] = r.value;
+    });
+    document.querySelectorAll("#exam-form input[type='text']").forEach(inp => {
+      data[inp.id] = inp.value.trim();
+    });
+    data.essay = essayEl.value.trim();
+    return data;
+  }
+
+  async function submitExam(isAuto = false) {
+    if (submitted) return;
+    if (!isAuto && !confirm("Bạn chắc chắn muốn nộp bài?")) return;
+    submitted = true;
+    clearInterval(timerId);
+    localStorage.setItem(lockKey, new Date().toISOString());
+
+    const answers = collectAnswers();
+    let mcqCorrect = 0, mcqTotal = 0;
+    let writtenCorrect = 0, writtenTotal = 0;
+
+    Object.entries(ANSWER_KEY).forEach(([prefix, map]) => {
+      Object.entries(map).forEach(([qNum, expected]) => {
+        const isWritten = Array.isArray(expected);
+        const userRaw = answers[`${prefix}-${qNum}`] || "";
+        const box = document.getElementById(`box-${prefix}-${qNum}`);
+
+        let isRight = false;
+        let displayKey = "";
+
+        if (isWritten) {
+          writtenTotal++;
+          const userNorm = normalizeText(userRaw);
+          isRight = expected.some(ans => normalizeText(ans) === userNorm);
+          displayKey = expected[0];
+          if (isRight) writtenCorrect++;
+        } else {
+          mcqTotal++;
+          isRight = normalizeText(userRaw) === normalizeText(expected);
+          displayKey = expected;
+          if (isRight) mcqCorrect++;
+        }
+
+        if (box) {
+          box.classList.add(isRight ? "correct-ring" : "wrong-ring");
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.innerHTML = isRight
+            ? `<b>Đúng!</b> Đáp án: <em>${displayKey}</em>`
+            : `<b>Chưa đúng.</b> Bạn trả lời: <em>${userRaw || "(trống)"}</em> | Đáp án mẫu: <em>${displayKey}</em>`;
+          box.appendChild(fb);
+        }
+      });
+    });
+
+    const totalCorrect = mcqCorrect + writtenCorrect;
+    const totalQuestions = mcqTotal + writtenTotal;
+    const score10 = ((totalCorrect / totalQuestions) * 10).toFixed(2);
+
+    document.querySelectorAll("#exam-form input, #exam-form textarea").forEach(el => el.disabled = true);
+    document.getElementById("btn-submit-top").disabled = true;
+    document.getElementById("btn-submit-bottom").disabled = true;
+
+    document.getElementById("result-banner").style.display = "block";
+    document.getElementById("score-text").textContent = `${score10} / 10 điểm`;
+
+    const syncEl = document.getElementById("sync-status");
+    syncEl.innerHTML = `Trắc nghiệm: <b>${mcqCorrect}/${mcqTotal}</b> • Tự luận ngắn/điền từ: <b>${writtenCorrect}/${writtenTotal}</b> • Tổng: <b>${totalCorrect}/${totalQuestions}</b><br><i>(Bài luận Essay được gửi về Google Sheets để giáo viên chấm tay.)</i>`;
+
+    const payload = {
+      examId: EXAM_ID,
+      timestamp: new Date().toISOString(),
+      name: studentInfo.name,
+      className: studentInfo.className,
+      score10: Number(score10),
+      mcqScore: `${mcqCorrect}/${mcqTotal}`,
+      writtenScore: `${writtenCorrect}/${writtenTotal}`,
+      totalScore: `${totalCorrect}/${totalQuestions}`,
+      essay: answers.essay || "",
+      answers
+    };
+
+    if (!GOOGLE_SHEETS_WEBAPP_URL) {
+      syncEl.innerHTML += "<br>Chưa cấu hình URL Google Sheets Web App.";
+    } else {
+      try {
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        syncEl.innerHTML += "<br><span style='color:#059669;font-weight:600;'>Đã gửi toàn bộ điểm và bài Essay lên Google Sheets.</span>";
+      } catch (e) {
+        syncEl.innerHTML += "<br><span style='color:#dc2626;'>Không gửi được lên Google Sheets (kiểm tra mạng/URL).</span>";
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("btn-submit-top").addEventListener("click", () => submitExam(false));
+  document.getElementById("btn-submit-bottom").addEventListener("click", () => submitExam(false));
+</script>
+</body>
+</html>
